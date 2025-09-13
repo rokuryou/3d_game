@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://34ldbv3wxwka"]
+
+[ext_resource type="Script" uid="uid://dtkqsr8je4yem" path="res://mob.gd" id="1_nokgg"]
+[ext_resource type="PackedScene" uid="uid://c0ly8dcd0160p" path="res://art/HUH.glb" id="3_ubaqv"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p11y5"]
+size = Vector3(3, 1, 4)
+
+[node name="mob" type="CharacterBody3D" groups=["mob"]]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_nokgg")
+
+[node name="pivot" type="Node3D" parent="."]
+
+[node name="HUH" parent="pivot" instance=ExtResource("3_ubaqv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.966126, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_p11y5")
+
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="."]
+aabb = AABB(-1.32322, -0.832023, -1.94725, 2.64643, 1.66405, 3.8945)
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier3D" to="." method="_on_visible_on_screen_notifier_3d_screen_exited"]
